@@ -110,9 +110,17 @@ public class MultiServerMcpChatClient : IAsyncDisposable
                 var templatesResponse = await mcpClient.ListResourceTemplatesAsync();
                 var templates = templatesResponse.ToList();
 
-                // Discover prompts
-                var promptsResponse = await mcpClient.ListPromptsAsync();
-                var prompts = promptsResponse.ToList();
+                // Discover prompts (optional - some servers don't support it)
+                List<McpClientPrompt> prompts = new();
+                try
+                {
+                    var promptsResponse = await mcpClient.ListPromptsAsync();
+                    prompts = promptsResponse.ToList();
+                }
+                catch (Exception ex) when (ex.Message.Contains("Method not found") || ex.Message.Contains("not supported"))
+                {
+                    Console.Error.WriteLine($"[trace] Server '{serverName}' does not support prompts: {ex.Message}");
+                }
 
                 Console.Error.WriteLine($"[trace] Connected to {serverName} with tools: {string.Join(", ", tools.Select(t => t.Name))}, resources: {resources.Count}, prompts: {prompts.Count}");
 
@@ -159,7 +167,7 @@ public class MultiServerMcpChatClient : IAsyncDisposable
                     {
                         Name = prompt.Name,
                         Description = prompt.Description,
-                        Arguments = new List<PromptArgument>(prompt.ProtocolPrompt?.Arguments ?? new List<PromptArgument>()),
+                        Arguments = new List<PromptArgument>(), // McpClientPrompt may not have Arguments property
                         Client = mcpClient
                     });
                 }

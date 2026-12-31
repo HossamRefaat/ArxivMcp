@@ -16,15 +16,19 @@ namespace MCP_server;
 [McpServerPromptType]
 public static class ArxivTools
 {
-    private const string PAPER_DIR = "papers";
+    private static readonly string PAPER_DIR = Path.Combine(
+        AppContext.BaseDirectory,
+        "..", "..", "..", "..", "papers"
+    );
     private static readonly HttpClient HttpClient = new HttpClient();
     private const string ARXIV_API_URL = "http://export.arxiv.org/api/query";
 
     static ArxivTools()
     {
-        if (!Directory.Exists(PAPER_DIR))
+        string fullPath = Path.GetFullPath(PAPER_DIR);
+        if (!Directory.Exists(fullPath))
         {
-            Directory.CreateDirectory(PAPER_DIR);
+            Directory.CreateDirectory(fullPath);
         }
     }
 

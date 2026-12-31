@@ -8,15 +8,15 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "/home/hossam/Projects/ArxivMcp/MCP_Client"
+        "@modelcontextprotocol/server-filesystem@latest",
+        ".."
       ]
     },
     "everything": {
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-everything"
+        "@modelcontextprotocol/server-everything@latest"
       ]
     }
   }
