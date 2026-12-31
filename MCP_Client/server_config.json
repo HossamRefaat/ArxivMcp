@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "research": {
+      "command": "/home/hossam/Projects/ArxivMcp/MCP_server/bin/Release/net10.0/MCP_server",
+      "args": []
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/hossam/Projects/ArxivMcp/MCP_Client"
+      ]
+    },
+    "everything": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ]
+    }
+  }
+}

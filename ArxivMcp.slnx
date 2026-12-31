@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MCP_Client/MCP_Client.csproj" />
+  <Project Path="MCP_server/MCP_server.csproj" />
+</Solution>
